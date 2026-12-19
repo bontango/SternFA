@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sternfa_rom.py - put game ROMs into a SternFA SD card image and keep the CRC right.
+romslot.py - put game ROMs into a SternFA SD card image and keep the CRC right.
 
 SternFA card layout (rtl/common/SD_Card.vhd):
     slot n starts at sector 660 + n * 128  (byte offset (660 + n*128) * 512)
@@ -18,12 +18,12 @@ Commands
     extract copy the 8 KByte game out of a slot
 
 Examples
-    python3 sternfa_rom.py check SternFA_SD_098_CRC.img
-    python3 sternfa_rom.py put   SternFA_SD_098_CRC.img 12 my_mod.bin
-    python3 sternfa_rom.py put   card.img 12 --chips u1.716 u2.716 u5.716 u6.716
-    python3 sternfa_rom.py fix   card.img 12
-    python3 sternfa_rom.py slot  my_mod.bin my_mod_64k.bin
-    python3 sternfa_rom.py extract card.img 12 orig_012.bin
+    python3 romslot.py check SternFA_SD_098_CRC.img
+    python3 romslot.py put   SternFA_SD_098_CRC.img 12 my_mod.bin
+    python3 romslot.py put   card.img 12 --chips u1.716 u2.716 u5.716 u6.716
+    python3 romslot.py fix   card.img 12
+    python3 romslot.py slot  my_mod.bin my_mod_64k.bin
+    python3 romslot.py extract card.img 12 orig_012.bin
 
 The image argument can also be a raw device: /dev/sdX on Linux, /dev/rdiskN on macOS
 (sudo), or \\\\.\\PhysicalDriveN on Windows (run the terminal as Administrator). Double-check the device name - this writes raw sectors.
